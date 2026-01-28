@@ -1,172 +1,286 @@
+# Subscription Tracker API
+
 <div align="center">
-  <br />
-    <a href="https://youtu.be/rOpEN1JDaD0?si=WfOjLV57WfR9x6QK" target="_blank">
-      <img src="https://i.ibb.co/xtTbHkfs/Readme-Thumbnail.png" alt="Project Banner">
-    </a>
-  <br />
   
-  <div>
-    <img src="https://img.shields.io/badge/node.js-339933?style=for-the-badge&logo=Node.js&logoColor=white" alt="node.js" />
-    <img src="https://img.shields.io/badge/express.js-000000?style=for-the-badge&logo=express&logoColor=white" alt="express.js" />
-    <img src="https://img.shields.io/badge/-MongoDB-13aa52?style=for-the-badge&logo=mongodb&logoColor=white" alt="mongodb" />
-  </div>
+  <img src="https://img.shields.io/badge/node.js-339933?style=for-the-badge&logo=Node.js&logoColor=white" alt="node.js" />
+  <img src="https://img.shields.io/badge/express.js-000000?style=for-the-badge&logo=express&logoColor=white" alt="express.js" />
+  <img src="https://img.shields.io/badge/-MongoDB-13aa52?style=for-the-badge&logo=mongodb&logoColor=white" alt="mongodb" />
+  <img src="https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=JSON%20web%20tokens&logoColor=white" alt="jwt" />
 
-  <h3 align="center">A Subscription Management System API</h3>
-
-   <div align="center">
-     Build this project step by step with our detailed tutorial on <a href="https://www.youtube.com/@javascriptmastery/videos" target="_blank"><b>JavaScript Mastery</b></a> YouTube. Join the JSM family!
-    </div>
 </div>
 
-## 📋 <a name="table">Table of Contents</a>
+## 📖 Overview
 
-1. 🤖 [Introduction](#introduction)
-2. ⚙️ [Tech Stack](#tech-stack)
-3. 🔋 [Features](#features)
-4. 🤸 [Quick Start](#quick-start)
-5. 🕸️ [Snippets (Code to Copy)](#snippets)
-6. 🔗 [Assets](#links)
-7. 🚀 [More](#more)
+A **production-ready RESTful API** for managing user subscriptions with enterprise-level features including authentication, automated workflows, rate limiting, and email notifications. Built with a focus on scalability, security, and clean architecture principles.
 
-## 🚨 Tutorial
+## 🏗️ Architecture & Backend Features
 
-This repository contains the code corresponding to an in-depth tutorial available on our YouTube channel, <a href="https://www.youtube.com/@javascriptmastery/videos" target="_blank"><b>JavaScript Mastery</b></a>.
+### **Authentication & Authorization**
+- **JWT-based Authentication**: Secure token-based authentication system with Bearer token validation
+- **Password Encryption**: BCrypt hashing with salt rounds for secure password storage
+- **Protected Routes**: Middleware-based route protection ensuring authenticated access
+- **Session Management**: Token expiration and refresh mechanisms
 
-If you prefer visual learning, this is the perfect resource for you. Follow our tutorial to learn how to build projects like these step-by-step in a beginner-friendly manner!
+### **Database Design**
+- **MongoDB with Mongoose ODM**: Flexible NoSQL database with schema validation
+- **Transaction Support**: Database transactions for data consistency (sign-up flow)
+- **Data Modeling**: Well-structured schemas with validation rules
+  - User Model: Email validation, password constraints, timestamps
+  - Subscription Model: Multiple currency support, status tracking, renewal date calculations
+- **Database Relationships**: User-subscription relationships with population support
 
-<a href="https://youtu.be/rOpEN1JDaD0?si=WfOjLV57WfR9x6QK" target="_blank"><img src="https://github.com/sujatagunale/EasyRead/assets/151519281/1736fca5-a031-4854-8c09-bc110e3bc16d" /></a>
+### **API Security**
+- **Rate Limiting**: Arcjet integration for advanced rate limiting per endpoint
+- **Bot Protection**: Automated bot detection and blocking
+- **Input Validation**: Schema-based validation for all incoming requests
+- **Global Error Handling**: Centralized error handling middleware with custom error codes
 
-## <a name="introduction">🤖 Introduction</a>
+### **Automated Workflows**
+- **Background Jobs**: Upstash QStash integration for scheduled tasks
+- **Email Reminder System**: Multi-stage reminder workflow (7, 5, 2, 1 days before renewal)
+- **Smart Scheduling**: Context-aware workflow execution with sleep capabilities
+- **Nodemailer Integration**: Automated email notifications with custom templates
 
-Build a **production-ready Subscription Management System API** that handles **real users, real money, and real business logic**.  
+### **RESTful API Design**
+- **Resource-based Routing**: Clean, intuitive endpoint structure
+  - `/api/v1/auth` - Authentication endpoints
+  - `/api/v1/users` - User management
+  - `/api/v1/subscriptions` - Subscription CRUD operations
+  - `/api/v1/workflows` - Background job triggers
+- **HTTP Methods**: Proper use of GET, POST, PUT, DELETE
+- **Response Format**: Consistent JSON responses with success/error indicators
+- **Status Codes**: Appropriate HTTP status codes (201, 401, 404, 429, etc.)
 
-Authenticate users using JWTs, connect a database, create models and schemas, and integrate it with ORMs. Structure the architecture of your API to ensure scalability and seamless communication with the frontend.  
+### **Code Quality & Maintainability**
+- **MVC Architecture**: Separation of concerns (Models, Controllers, Routes)
+- **Middleware Pattern**: Reusable authentication and error handling middleware
+- **Configuration Management**: Environment-based configuration with dotenv
+- **ES6 Modules**: Modern JavaScript with import/export syntax
+- **ESLint Integration**: Code linting and quality standards
 
-If you're getting started and need assistance or face any bugs, join our active Discord community with over **50k+** members. It's a place where people help each other out.
+## ⚙️ Tech Stack
 
-<a href="https://discord.com/invite/n6EdbFJ" target="_blank"><img src="https://github.com/sujatagunale/EasyRead/assets/151519281/618f4872-1e10-42da-8213-1d69e486d02e" /></a>
+- **Runtime**: Node.js
+- **Framework**: Express.js
+- **Database**: MongoDB + Mongoose
+- **Authentication**: JWT (jsonwebtoken) + BCrypt
+- **Security**: Arcjet (rate limiting & bot protection)
+- **Task Queue**: Upstash QStash Workflow
+- **Email**: Nodemailer
+- **Development**: Nodemon, ESLint
+- **Date Handling**: Day.js
 
-## <a name="tech-stack">⚙️ Tech Stack</a>
+## 🚀 API Endpoints
 
-- Node.js
-- Express.js
-- MongoDB
+### Authentication
+```
+POST   /api/v1/auth/signup    - Register new user
+POST   /api/v1/auth/signin    - User login
+POST   /api/v1/auth/signout   - User logout
+```
 
-## <a name="features">🔋 Features</a>
+### Users
+```
+GET    /api/v1/users          - Get all users (protected)
+GET    /api/v1/users/:id      - Get user by ID (protected)
+PUT    /api/v1/users/:id      - Update user (protected)
+DELETE /api/v1/users/:id      - Delete user (protected)
+```
 
-👉 **Advanced Rate Limiting and Bot Protection**: with Arcjet that helps you secure the whole app.
+### Subscriptions
+```
+GET    /api/v1/subscriptions           - Get all subscriptions (protected)
+POST   /api/v1/subscriptions           - Create subscription (protected)
+GET    /api/v1/subscriptions/:id       - Get subscription by ID (protected)
+PUT    /api/v1/subscriptions/:id       - Update subscription (protected)
+DELETE /api/v1/subscriptions/:id       - Delete subscription (protected)
+```
 
-👉 **Database Modeling**: Models and relationships using MongoDB & Mongoose.
+### Workflows
+```
+POST   /api/v1/workflows/reminders     - Trigger reminder workflow
+```
 
-👉 **JWT Authentication**: User CRUD operations and subscription management.
+## 🔧 Installation & Setup
 
-👉 **Global Error Handling**: Input validation and middleware integration.
+### Prerequisites
+- Node.js (v14 or higher)
+- MongoDB (local or Atlas)
+- npm or yarn
 
-👉 **Logging Mechanisms**: For better debugging and monitoring.
+### Installation Steps
 
-👉 **Email Reminders**: Automating smart email reminders with workflows using Upstash.
-
-and many more, including code architecture and reusability
-
-## <a name="quick-start">🤸 Quick Start</a>
-
-Follow these steps to set up the project locally on your machine.
-
-**Prerequisites**
-
-Make sure you have the following installed on your machine:
-
-- [Git](https://git-scm.com/)
-- [Node.js](https://nodejs.org/en)
-- [npm](https://www.npmjs.com/) (Node Package Manager)
-
-**Cloning the Repository**
-
+1. **Clone the repository**
 ```bash
-git clone https://github.com/adrianhajdin/subscription-tracker-api.git
+git clone <repository-url>
 cd subscription-tracker-api
 ```
 
-**Installation**
-
-Install the project dependencies using npm:
-
+2. **Install dependencies**
 ```bash
 npm install
 ```
 
-**Set Up Environment Variables**
+3. **Environment Configuration**
 
-Create a new file named `.env.local` in the root of your project and add the following content:
+Create a `.env` file in the root directory:
 
 ```env
-# PORT
+# Server Configuration
 PORT=5500
-SERVER_URL="http://localhost:5500"
-
-# ENVIRONMENT
+SERVER_URL=http://localhost:5500
 NODE_ENV=development
 
-# DATABASE
-DB_URI=
+# Database
+DB_URI=mongodb://localhost:27017/subscription-tracker
+# Or use MongoDB Atlas: mongodb+srv://username:password@cluster.mongodb.net/dbname
 
-# JWT AUTH
-JWT_SECRET=
-JWT_EXPIRES_IN="1d"
+# JWT Configuration
+JWT_SECRET=your_super_secret_jwt_key_here
+JWT_EXPIRES_IN=1d
 
-# ARCJET
-ARCJET_KEY=
-ARCJET_ENV="development"
+# Arcjet Security
+ARCJET_KEY=your_arcjet_api_key
+ARCJET_ENV=development
 
-# UPSTASH
+# Upstash QStash
 QSTASH_URL=http://127.0.0.1:8080
-QSTASH_TOKEN=
+QSTASH_TOKEN=your_qstash_token
 
-# NODEMAILER
-EMAIL_PASSWORD=
+# Email Configuration (Nodemailer)
+EMAIL_PASSWORD=your_email_app_password
 ```
 
-**Running the Project**
-
+4. **Run the application**
 ```bash
+# Development mode with auto-restart
 npm run dev
+
+# Production mode
+npm start
 ```
 
-Open [http://localhost:5500](http://localhost:5500) in your browser or any HTTP client to test the project.
+5. **Test the API**
+```bash
+curl http://localhost:5500
+# Response: Welcome to the Subscription Tracker API!
+```
 
-## <a name="snippets">🕸️ Snippets</a>
+## 📝 API Usage Examples
 
-<details>
-<summary><code>Dummy JSON Data</code></summary>
+### Register a User
+```bash
+curl -X POST http://localhost:5500/api/v1/auth/signup \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "John Doe",
+    "email": "john@example.com",
+    "password": "securePassword123"
+  }'
+```
 
-```json
+### Create a Subscription
+```bash
+curl -X POST http://localhost:5500/api/v1/subscriptions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
+  -d '{
+    "name": "Netflix Premium",
+    "price": 15.99,
+    "currency": "USD",
+    "frequency": "monthly",
+    "category": "entertainment",
+    "startDate": "2025-01-20T00:00:00.000Z",
+    "paymentMethod": "Credit Card"
+  }'
+```
+
+## 🛡️ Security Features
+
+- **Password Hashing**: BCrypt with 10 salt rounds
+- **JWT Tokens**: Secure, stateless authentication
+- **Rate Limiting**: Prevents abuse and DDoS attacks
+- **Bot Detection**: Arcjet-powered bot protection
+- **Input Validation**: Mongoose schema validation
+- **Error Handling**: No sensitive data in error responses
+
+## 📊 Data Models
+
+### User Schema
+```javascript
 {
-  "name": "Javascript Mastery Elite Membership",
-  "price": 139.00,
-  "currency": "USD",
-  "frequency": "monthly",
-  "category": "Entertainment",
-  "startDate": "2025-01-20T00:00:00.000Z",
-  "paymentMethod": "Credit Card"
+  name: String (2-50 chars, required),
+  email: String (unique, validated, required),
+  password: String (hashed, min 6 chars, required),
+  timestamps: true
 }
 ```
 
-</details>
+### Subscription Schema
+```javascript
+{
+  name: String (2-100 chars, required),
+  price: Number (>= 0, required),
+  currency: Enum ['USD', 'EUR', 'GBP'],
+  frequency: Enum ['daily', 'weekly', 'monthly', 'yearly'],
+  category: Enum ['sports', 'news', 'entertainment', etc.],
+  paymentMethod: String (required),
+  status: Enum ['active', 'cancelled', 'expired'],
+  startDate: Date (required, validated),
+  renewalDate: Date (auto-calculated),
+  user: ObjectId (ref: User)
+}
+```
 
-## <a name="links">🔗 Links</a>
+## 🎯 Key Backend Highlights
 
-- **Arcjet** - [https://launch.arcjet.com/4g2R2e4](https://launch.arcjet.com/4g2R2e4)  
-- **Upstash** - [https://bit.ly/42ealiN](https://bit.ly/42ealiN)  
-- **Hostinger** - [https://hostinger.com/mastery10](https://hostinger.com/mastery10)  
-- **WebStorm** - [https://jb.gg/GetWebStormFree](https://jb.gg/GetWebStormFree)  
+✅ **Scalable Architecture** - Modular design with clear separation of concerns  
+✅ **Secure Authentication** - Industry-standard JWT + BCrypt implementation  
+✅ **Database Transactions** - ACID compliance for critical operations  
+✅ **Automated Workflows** - Background job processing with email notifications  
+✅ **API Security** - Rate limiting, bot protection, and input validation  
+✅ **Error Handling** - Global error middleware with custom error codes  
+✅ **RESTful Design** - Clean, intuitive API structure  
+✅ **Production Ready** - Environment configuration and logging
 
-## <a name="more">🚀 More</a>
+## 📁 Project Structure
 
-**Advance your skills with Next.js Pro Course**
+```
+subscription-tracker-api/
+├── app.js                          # Application entry point
+├── config/                         # Configuration files
+│   ├── arcjet.js                  # Rate limiting config
+│   ├── env.js                     # Environment variables
+│   ├── nodemailer.js              # Email configuration
+│   └── upstash.js                 # Workflow queue config
+├── controllers/                    # Business logic
+│   ├── auth.controller.js         # Authentication logic
+│   ├── user.controller.js         # User CRUD operations
+│   ├── subscription.controller.js # Subscription management
+│   └── workflow.controller.js     # Background jobs
+├── database/                       # Database connection
+│   └── mongodb.js                 # MongoDB setup
+├── middlewares/                    # Express middlewares
+│   ├── auth.middleware.js         # JWT verification
+│   ├── arcjet.middleware.js       # Security middleware
+│   └── error.middleware.js        # Global error handler
+├── models/                         # Data models
+│   ├── user.model.js              # User schema
+│   └── subscription.model.js      # Subscription schema
+├── routes/                         # API routes
+│   ├── auth.routes.js             # Auth endpoints
+│   ├── user.routes.js             # User endpoints
+│   ├── subscription.routes.js     # Subscription endpoints
+│   └── workflow.routes.js         # Workflow endpoints
+└── utils/                          # Helper functions
+    ├── email-template.js          # Email HTML templates
+    └── send-email.js              # Email sender utility
+```
 
-Enjoyed creating this project? Dive deeper into our PRO courses for a richer learning adventure. They're packed with
-detailed explanations, cool features, and exercises to boost your skills. Give it a go!
+## 📄 License
 
-<a href="https://jsmastery.pro/next15" target="_blank">
-   <img src="https://github.com/user-attachments/assets/b8760e69-1f81-4a71-9108-ceeb1de36741" alt="Project Banner">
-</a>
+This project is open source and available under the [MIT License](LICENSE).
+
+---
+
+**Built with focus on backend engineering best practices, security, and scalability.**
